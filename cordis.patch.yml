@@ -1,0 +1,4 @@
+# dsh-docker bundle patch：向组合挂载自身（Node half 注册 /dsh-docker/api 路由）。
+- insert:
+    - id: dsh-docker
+      name: 'dsh-docker'

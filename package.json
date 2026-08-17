@@ -1,0 +1,47 @@
+{
+  "name": "dsh-docker",
+  "version": "0.1.0",
+  "description": "DSH 侧边栏 Docker 容器面板：在 dsh-better-sidebar 注册「Docker」tab，展示工作区机器上的 docker 容器（列表 / 启停 / 重启 / 日志）。目标机默认取当前会话工作区 origin（dsh-remote 镜像元数据）或 dsh-remote 当前机器，本机 docker 为回退；支持机器下拉切换。",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "docker",
+    "container",
+    "sidebar",
+    "ui"
+  ],
+  "type": "module",
+  "main": "lib/index.mjs",
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "gates": "node scripts/gates/run.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "node-pty": "^1.1.0",
+    "ssh2": "^1.16.0",
+    "ws": "^8.18.0"
+  }
+}
